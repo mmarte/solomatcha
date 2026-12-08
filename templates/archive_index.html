@@ -6,6 +6,7 @@
   <p class="intro">When we rewrite a guide, the old version is kept here instead of deleted, so you can see what we said and when.</p>
 </section>
 <section class="archive" style="padding-bottom:48px">
+  {% if not archive %}<p class="empty">Nothing has been archived yet. Older versions appear here when we rewrite a guide.</p>{% endif %}
   <ul class="guides">
   {% for a in archive %}
     <li><span class="t"><a href="{{ a.url }}">{{ a.title }}</a></span><span class="k">Published {{ a.date|datefmt }} &middot; archived {{ a.archived|datefmt }}</span></li>
