@@ -467,9 +467,10 @@ def build_platform_pages(write, site, guides, products, archive, today, comparis
         extra.append((c["url"], c["updated"]))
     write("search/index.html", "search.html", page_title=f"Search | {name}",
           page_description=f"Search {name} guides, products and tools.", noindex=True)
+    write("archive/index.html", "archive_index.html", page_title=f"Archive of earlier versions | {name}",
+          page_description="Earlier versions of SoloMatcha guides, kept for reference.", archive=archive,
+          noindex=not archive)
     if archive:
-        write("archive/index.html", "archive_index.html", page_title=f"Archive of earlier versions | {name}",
-              page_description="Earlier versions of SoloMatcha guides, kept for reference.", archive=archive)
         extra.append(("/archive/", archive[0]["archived"]))
         for a in archive:
             current_exists = any(g["url"] == a["current_url"] for g in guides)

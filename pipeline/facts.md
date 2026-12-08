@@ -1,10 +1,10 @@
 # Facts the pipeline may cite
 
-Everything here came from web search snippets on 2026-11-14 and must be re-checked against the linked source before a guide that uses it is published. Add new facts with a source URL. If a fact is not listed here, the model is told not to state it.
+Facts below came from web search snippets on 2026-11-14 unless marked verified, and must be re-checked against the linked source before a guide that uses it is published. Add new facts with a source URL. If a fact is not listed here, the model is told not to state it.
 
 ## Prices and supply
 - Kyoto wholesale tencha prices rose by roughly 170% from 2024 to 2025 (Tezumi, reported by Glenbrook Torch): https://torch.glenbrook225.org/news/2026/02/28/matcha-mania-drives-tea-shortage/
-- Ippodo, a Kyoto tea company, posted a notice dated 2025-08-01 about higher tencha costs (about 2.7 times the May 2025 Kyoto rate) and purchase limits: https://global.ippodo-tea.co.jp/blogs/news/20250801
+- Ippodo's notice dated 2025-08-01 says the average going rate for matcha in the Japanese tea market rose to about 2.7 times the prior year (all tea about 2.5 times), that Ippodo would raise prices, and that it limits matcha sold per customer (verified 2026-12-07): https://global.ippodo-tea.co.jp/blogs/news/20250801
 - A Japanese news report put the April 2026 average tencha price at 8,235 yen per kg, about 1.7 times the prior year. Primary source not yet located.
 
 ## Demand and trade
