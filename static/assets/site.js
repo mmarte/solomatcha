@@ -112,3 +112,62 @@ document.addEventListener("click", function (e) {
     box.innerHTML = '<li class="empty">Search could not load. Browse the <a href="/guides/">archive</a> instead.</li>';
   });
 })();
+
+// Home page: pick a different matcha video each visit, and "Surprise me" for guides.
+(function () {
+  var box = document.getElementById("watch-box");
+  if (!box) return;
+  var videos;
+  try { videos = JSON.parse(box.getAttribute("data-videos")); } catch (e) { return; }
+  if (!videos || !videos.length) return;
+  var next = document.getElementById("video-next");
+  var current = videos[0].id;
+  function remember(id) { try { localStorage.setItem("sm_lastvideo", id); } catch (e) {} }
+  function last() { try { return localStorage.getItem("sm_lastvideo"); } catch (e) { return null; } }
+  function set(id, text) { var el = document.getElementById(id); if (el) el.textContent = text; }
+  function show(v) {
+    current = v.id;
+    var fig = box.querySelector(".video");
+    fig.setAttribute("data-yt", v.id);
+    var frame = fig.querySelector(".frame");
+    frame.textContent = "";
+    var a = document.createElement("a");
+    a.className = "play"; a.href = "https://www.youtube.com/watch?v=" + v.id; a.target = "_blank"; a.rel = "noopener";
+    a.setAttribute("data-title", v.title);
+    var img = document.createElement("img");
+    img.alt = ""; img.width = 480; img.height = 360; img.referrerPolicy = "no-referrer";
+    img.src = "https://i.ytimg.com/vi/" + v.id + "/hqdefault.jpg";
+    img.onerror = function () { // thumbnail missing: the video is gone, so drop it and try another
+      if (videos.length < 2) return; // keep the last one rather than leave an empty section
+      videos = videos.filter(function (x) { return x.id !== v.id; });
+      show(videos[Math.floor(Math.random() * videos.length)]);
+      if (next) next.hidden = videos.length < 2;
+    };
+    var badge = document.createElement("span"); badge.className = "badge"; badge.setAttribute("aria-hidden", "true");
+    var label = document.createElement("span"); label.className = "label"; label.textContent = "Play video: " + v.title;
+    a.appendChild(img); a.appendChild(badge); a.appendChild(label); frame.appendChild(a);
+    set("v-topic", v.topic); set("v-title", v.title); set("v-credit", v.credit + " Not produced by SoloMatcha.");
+    var g = document.getElementById("v-guide"); if (g) { g.href = v.guide_url; g.textContent = v.guide_label; g.hidden = !v.guide_url; }
+    var y = document.getElementById("v-yt"); if (y) y.href = "https://www.youtube.com/watch?v=" + v.id;
+    remember(v.id);
+  }
+  function pick() {
+    var pool = videos.filter(function (v) { return v.id !== current && v.id !== last(); });
+    if (!pool.length) pool = videos.filter(function (v) { return v.id !== current; });
+    if (!pool.length) pool = videos;
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+  if (videos.length > 1) {
+    show(pick());
+    if (next) { next.hidden = false; next.addEventListener("click", function () { show(pick()); }); }
+  } else { remember(videos[0].id); }
+
+  var s = document.getElementById("surprise");
+  if (s) s.addEventListener("click", function (e) {
+    e.preventDefault();
+    fetch("/search.json").then(function (r) { return r.json(); }).then(function (rows) {
+      var g = rows.filter(function (r) { return r.k === "Guide"; });
+      if (g.length) location.href = g[Math.floor(Math.random() * g.length)].u;
+    }).catch(function () { location.href = "/guides/"; });
+  });
+})();

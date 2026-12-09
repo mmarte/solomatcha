@@ -1,0 +1,29 @@
+{
+  "_note": "Videos shown on the home page (one is picked at random per visit). Only add videos from the maker or a trusted tea business, never ones we cannot play. 'credit' states plainly who made it and where we found it.",
+  "videos": [
+    {
+      "id": "hzW4_n5Prxc",
+      "title": "Matcha 101 tutorial",
+      "credit": "By Emi C on YouTube (2018). It prepares Ippodo matcha.",
+      "topic": "How to whisk",
+      "guide_url": "/guides/how-to-whisk-matcha/",
+      "guide_label": "Read: How to whisk matcha without clumps"
+    },
+    {
+      "id": "4wM0PD9yWjw",
+      "title": "How matcha is ground at a factory",
+      "credit": "Filmed at Marukyu Koyamaen and featured on Yunomi's blog.",
+      "topic": "How it is made",
+      "guide_url": "/guides/matcha-grades-explained/",
+      "guide_label": "Read: Matcha grades explained"
+    },
+    {
+      "id": "-XZ6rkEaxJY",
+      "title": "The matcha-making process",
+      "credit": "From the tea maker Aiya, featured on Yunomi's blog.",
+      "topic": "How it is made",
+      "guide_url": "/guides/uji-nishio-kagoshima-compared/",
+      "guide_label": "Read: Uji, Nishio and Kagoshima compared"
+    }
+  ]
+}
