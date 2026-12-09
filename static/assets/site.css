@@ -234,3 +234,11 @@ table.data td, table.data th { font-variant-numeric: tabular-nums; }
 .calc { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 16px; margin: 20px 0; max-width: 640px; }
 .calc label { display: flex; flex-direction: column; gap: 6px; font-family: var(--font-data); font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; }
 @media (max-width: 720px) { .search { flex-wrap: wrap; } }
+
+/* ---- home: rotating video ---- */
+.watch { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 28px; align-items: center; margin-top: 16px; }
+.watch .video { margin: 0; max-width: none; }
+.watch-info h3 { font-family: var(--font-display); font-size: 1.6rem; margin: 4px 0 10px; line-height: 1.15; }
+.linkbtn { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; color: var(--accent); text-decoration: underline; }
+.linkbtn[hidden] { display: none; }
+@media (max-width: 720px) { .watch { grid-template-columns: 1fr; } }

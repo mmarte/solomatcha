@@ -276,6 +276,17 @@ def load_products(site, affiliates, problems):
     return out
 
 
+def load_videos(problems):
+    data = load_json(ROOT / "data" / "videos.json", {"videos": []}) or {}
+    out = []
+    for i, v in enumerate(data.get("videos", [])):
+        if not re.fullmatch(r"[A-Za-z0-9_-]{11}", str(v.get("id", ""))) or not v.get("title") or not v.get("credit"):
+            problems.append(f"videos.json[{i}]: needs an 11-character id, title and credit")
+            continue
+        out.append({k: v.get(k, "") for k in ("id", "title", "credit", "topic", "guide_url", "guide_label")})
+    return out
+
+
 def load_comparisons(products, problems):
     """data/comparisons.json: hand-picked product pairs worth a side-by-side page."""
     data = load_json(ROOT / "data" / "comparisons.json", {"comparisons": []}) or {}
@@ -519,6 +530,7 @@ def build(out_dir: Path = None, include_drafts: bool = False, today: dt.date = N
     products = load_products(site, affiliates, problems)
     archive = load_archive(problems)
     comparisons = load_comparisons(products, problems)
+    videos = load_videos(problems)
 
     if problems:
         raise BuildError(problems)
@@ -571,7 +583,7 @@ def build(out_dir: Path = None, include_drafts: bool = False, today: dt.date = N
     write("index.html", "home.html",
           page_title=f"{site['name']}: {site['tagline']}",
           page_description=site["description"],
-          latest=guides[:3], upcoming=upcoming, jsonld=jsonld_for_home(site),
+          latest=guides[:6], upcoming=upcoming, videos=videos, videos_json=json.dumps(videos).replace('</', '<\\/'), jsonld=jsonld_for_home(site),
           products=products, dash=dashboard(products, guides, today),
           top_by_currency=top_by_currency(products))
 
