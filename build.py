@@ -410,6 +410,17 @@ def month_groups(items):
     return groups
 
 
+def topbar_messages(site, guides, products):
+    msgs = ["Independent matcha intelligence. We do not sell tea."]
+    if products:
+        stamp = max(p["updated"] for p in products)
+        msgs.append(f"{len(products)} tins tracked. Prices checked {stamp:%B} {stamp.day}.")
+    if guides:
+        msgs.append(f"{len(guides)} guides, each with its sources listed.")
+    msgs.append("No health claims. No sponsored rankings.")
+    return msgs
+
+
 def dashboard(products, guides, today):
     stamps = [p["updated"] for p in products]
     return {
@@ -424,7 +435,7 @@ def top_by_currency(products):
     groups = {}
     for p in products:
         groups.setdefault(p["currency"], []).append(p)
-    return [{"currency": c, "entries": sorted(v, key=lambda p: p["ppg"])} for c, v in sorted(groups.items())]
+    return [{"currency": c, "entries": sorted(v, key=lambda p: p["ppg"])} for c, v in sorted(groups.items(), key=lambda kv: (kv[0] != "USD", kv[0]))]
 
 
 def ranking_list(products):
@@ -557,6 +568,7 @@ def build(out_dir: Path = None, include_drafts: bool = False, today: dt.date = N
         "total_guides": len(guides),
         "total_products": len(products),
         "nav_sections": site.get("sections", []),
+        "topbar_msgs": topbar_messages(site, guides, products),
         "noindex": False,
     }
 

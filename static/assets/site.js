@@ -171,3 +171,53 @@ document.addEventListener("click", function (e) {
     }).catch(function () { location.href = "/guides/"; });
   });
 })();
+
+// Home page motion: rotating top bar, currency tabs, count-up numbers, scroll reveal.
+(function () {
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var bar = document.getElementById("topbar");
+  if (bar && !reduce) {
+    var msgs; try { msgs = JSON.parse(bar.getAttribute("data-msgs")); } catch (e) { msgs = null; }
+    if (msgs && msgs.length > 1) {
+      var i = 0, span = bar.querySelector("span");
+      setInterval(function () {
+        span.classList.add("fade");
+        setTimeout(function () { i = (i + 1) % msgs.length; span.textContent = msgs[i]; span.classList.remove("fade"); }, 350);
+      }, 5000);
+    }
+  }
+
+  var tabs = document.querySelectorAll(".tabs button");
+  if (tabs.length) {
+    var cards = document.querySelectorAll(".pcard");
+    var apply = function (cur) {
+      cards.forEach(function (c) { c.hidden = c.getAttribute("data-cur") !== cur; });
+      tabs.forEach(function (t) { t.setAttribute("aria-pressed", t.getAttribute("data-cur") === cur ? "true" : "false"); });
+    };
+    tabs.forEach(function (t) { t.addEventListener("click", function () { apply(t.getAttribute("data-cur")); }); });
+    apply(tabs[0].getAttribute("data-cur"));
+  }
+
+  if (reduce || !("IntersectionObserver" in window)) return;
+  document.documentElement.classList.add("js-reveal");
+  var targets = document.querySelectorAll(".section, .band, .widget, .gcards li, .pcard");
+  targets.forEach(function (el) { el.classList.add("reveal"); });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      en.target.classList.add("in");
+      io.unobserve(en.target);
+      var n = en.target.querySelector && en.target.querySelector("strong[data-count]");
+      if (en.target.matches && en.target.matches(".widget")) n = en.target.querySelector("strong[data-count]");
+      if (n) {
+        var end = parseInt(n.getAttribute("data-count"), 10), t0 = null;
+        var step = function (t) { if (t0 === null) t0 = t; var p = Math.min((t - t0) / 900, 1); n.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
+        n.textContent = "0"; requestAnimationFrame(step);
+      }
+    });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
+  targets.forEach(function (el) { io.observe(el); });
+  // never leave content hidden if something goes wrong
+  setTimeout(function () { targets.forEach(function (el) { el.classList.add("in"); }); }, 6000);
+})();

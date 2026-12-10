@@ -10,38 +10,76 @@
       <p class="eyebrow">Independent matcha intelligence</p>
       <h1>Know your <em>matcha.</em></h1>
       <p class="lede">Price-per-gram data, buyer&rsquo;s guides and plain-English explainers on pure matcha. No tins for sale, no sponsored rankings.</p>
+      <div class="cta">
+        <a class="btn primary" href="/data/">Browse the Data Center &rarr;</a>
+        <a class="btn" href="/guides/">Read the guides</a>
+      </div>
       <form class="search" role="search" action="/search/" method="get">
         <label for="hq" class="sr">Search SoloMatcha</label>
         <input id="hq" name="q" type="search" placeholder="Search grades, brands, prices" autocomplete="off">
         <button class="btn primary" type="submit">Search</button>
       </form>
     </div>
-
-    <aside class="label" aria-label="The label we look for">
-      <h2>Ingredients</h2>
-      <div class="rule-thick"></div>
-      <p class="ing"><b>Matcha</b> (shade-grown tencha leaf, stone-milled).</p>
-      <dl>
-        <dt>Other ingredients</dt><dd>none</dd>
-        <dt>Origin</dt><dd>a named region</dd>
-        <dt>Harvest</dt><dd>a stated year</dd>
-        <dt>Sweetener, filler, flavor</dt><dd>0</dd>
-      </dl>
-      <p class="fine">The label this site looks for before it recommends a tin.</p>
-    </aside>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <rect width="500" height="400" fill="#e3eadb"/>
+        <circle cx="330" cy="150" r="150" fill="#d3dec6"/>
+        <rect y="300" width="500" height="100" fill="#d9c9a8"/>
+        <rect y="300" width="500" height="6" fill="#c9b78f"/>
+        <g class="leaf" style="transform-origin: 90px 300px"><path d="M90 300 C70 240 90 170 150 120 C160 190 140 250 90 300Z" fill="#2f6b34"/><path d="M92 296 C110 230 125 180 150 124" stroke="#1c3921" stroke-width="2" fill="none"/></g>
+        <g class="leaf" style="transform-origin: 130px 300px"><path d="M130 300 C150 250 200 220 250 215 C235 265 190 295 130 300Z" fill="#3f8040"/></g>
+        <ellipse cx="300" cy="312" rx="130" ry="16" fill="#1c3921" opacity="0.12"/>
+        <path d="M170 215 H430 C430 285 385 325 300 325 C215 325 170 285 170 215Z" fill="#efe9dc"/>
+        <path d="M170 215 H430 C428 232 424 246 418 258 H182 C176 246 172 232 170 215Z" fill="#e1d8c4"/>
+        <ellipse cx="300" cy="215" rx="130" ry="26" fill="#f4f0e4"/>
+        <ellipse cx="300" cy="217" rx="116" ry="20" fill="#6f9a3c"/>
+        <ellipse cx="300" cy="215" rx="100" ry="15" fill="#a3c862"/>
+        <g fill="#cfe3a3" opacity="0.85"><circle cx="262" cy="212" r="5"/><circle cx="288" cy="208" r="4"/><circle cx="318" cy="214" r="6"/><circle cx="346" cy="210" r="4"/><circle cx="300" cy="220" r="5"/><circle cx="332" cy="221" r="3"/></g>
+        <g class="steam" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.5"><path d="M270 180 C262 165 278 155 270 140"/><path d="M305 178 C297 160 313 150 305 132"/><path d="M340 180 C332 166 348 156 340 142"/></g>
+        <g transform="translate(410 150) rotate(18)"><rect x="-13" y="0" width="26" height="70" rx="12" fill="#c8a56a"/><rect x="-13" y="40" width="26" height="6" fill="#a98448"/><path d="M-22 70 C-34 100 -24 128 -8 136 M-12 72 C-18 102 -12 128 -3 138 M0 72 L0 140 M12 72 C18 102 12 128 3 138 M22 70 C34 100 24 128 8 136" stroke="#d8b878" stroke-width="3.5" fill="none" stroke-linecap="round"/></g>
+      </svg>
+    </div>
   </section>
+
+  <ul class="band" aria-label="What sets SoloMatcha apart">
+    <li>No tins for sale</li>
+    <li>Every price dated and sourced</li>
+    <li>Sources on every guide</li>
+    <li>No health claims</li>
+  </ul>
 
   <section class="dash" aria-label="Market dashboard">
     <div class="dash-head"><p class="eyebrow">Market dashboard</p>{% if dash.data_updated %}<span class="fine">Data checked {{ dash.data_updated|datefmt }}</span>{% endif %}</div>
     <div class="widgets">
-      <a class="widget" href="/data/"><strong>{{ dash.products }}</strong><span>Products tracked</span></a>
-      <a class="widget" href="/data/"><strong>{{ dash.brands }}</strong><span>Brands in the database</span></a>
+      <a class="widget" href="/data/"><strong data-count="{{ dash.products }}">{{ dash.products }}</strong><span>Products tracked</span></a>
+      <a class="widget" href="/data/"><strong data-count="{{ dash.brands }}">{{ dash.brands }}</strong><span>Brands in the database</span></a>
       {% for g in top_by_currency %}
       <a class="widget" href="/rankings/"><strong>{{ g.entries[0].ppg_text }}</strong><span>Lowest price per gram ({{ g.currency }})</span><small>{{ g.entries[0].title }}</small></a>
       {% endfor %}
-      <a class="widget" href="/guides/"><strong>{{ dash.guides }}</strong><span>Published guides</span></a>
+      <a class="widget" href="/guides/"><strong data-count="{{ dash.guides }}">{{ dash.guides }}</strong><span>Published guides</span></a>
     </div>
   </section>
+
+  {% if products %}
+  <section class="section" id="prices-live">
+    <div class="sectionhead"><div><p class="eyebrow">Right now</p><h2 class="title">Price per gram, lowest first</h2></div>
+      <a class="more-link" href="/rankings/">See rankings</a></div>
+    {% if top_by_currency|length > 1 %}<div class="tabs" role="group" aria-label="Currency">{% for g in top_by_currency %}<button type="button" data-cur="{{ g.currency }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ g.currency }}</button>{% endfor %}</div>{% endif %}
+    <ul class="pgrid">
+    {% for g in top_by_currency %}{% for p in g.entries %}
+      <li class="pcard" data-cur="{{ g.currency }}">
+        <span class="rank">#{{ loop.index }} in {{ g.currency }}</span>
+        <span class="brand">{{ p.brand }}</span>
+        <h3><a href="{{ p.url }}">{{ p.name }}</a></h3>
+        <span class="ppg">{{ p.ppg_text }} <small>per gram</small></span>
+        <span class="meta2">{{ p.price_text }} for {{ '%g'|format(p.size) }} g &middot; {{ p.cup_text }} per cup</span>
+        <a class="go" href="{{ p.url }}">Details &rarr;</a>
+      </li>
+    {% endfor %}{% endfor %}
+    </ul>
+    <p class="note">Prices are from the seller&rsquo;s own page on the date shown on each product. <a href="/methodology/">How we calculate this</a></p>
+  </section>
+  {% endif %}
 
   <section class="section" id="start">
     <div class="sectionhead"><div><p class="eyebrow">Start here</p><h2 class="title">Where to look</h2></div></div>
@@ -62,7 +100,11 @@
       </div>
       <a class="more-link" href="/guides/">All {{ total_guides }} guide{{ '' if total_guides == 1 else 's' }}</a>
     </div>
-    {{ m.guide_list(latest) }}
+    <ul class="gcards">
+    {% for g in latest %}
+      <li><span class="chip">{{ g.category_label }}</span><h3><a href="{{ g.url }}">{{ g.title }}</a></h3><p>{{ g.description }}</p><span class="when">{{ g.date|datefmt }}</span></li>
+    {% endfor %}
+    </ul>
   </section>
   {% endif %}
 
@@ -140,22 +182,22 @@
     <p class="intro">Matcha comes from tencha, shaded tea leaf that takes years of farm capacity to expand. Three figures explain the squeeze.</p>
     <div class="stats">
       <figure class="stat">
-        <strong>~170%</strong>
-        <span>Rise in the average Kyoto wholesale tencha price from 2024 to 2025</span>
-        <small>Source: Tezumi, via Glenbrook Torch</small>
+        <strong>2.7&times;</strong>
+        <span>Average Japanese market rate for matcha in 2025 compared with the year before</span>
+        <small>Source: Ippodo notice, August 1, 2025</small>
       </figure>
       <figure class="stat">
-        <strong>78%</strong>
-        <span>Share of Japan&rsquo;s powdered green tea exports that went to the US in 2024</span>
-        <small>Source: Japan Ministry of Finance trade data</small>
+        <strong>Half</strong>
+        <span>Share of the 8,798 metric tons of green tea Japan exported in 2024 that was matcha</span>
+        <small>Source: NerdWallet, citing Japan&rsquo;s agriculture ministry</small>
       </figure>
       <figure class="stat">
-        <strong>86%</strong>
-        <span>Growth in US retail matcha sales over three years</span>
-        <small>Source: NIQ, via the Boston Globe</small>
+        <strong>7&ndash;8%</strong>
+        <span>Matcha&rsquo;s share of all tea production in Japan</span>
+        <small>Source: NerdWallet, quoting the Tea Association of the USA</small>
       </figure>
     </div>
-    <p class="note">Some large Japanese producers have stopped taking new wholesale customers and cap how much each retail customer can buy. Expect sold-out tins and price changes between harvests.</p>
+    <p class="note">Some large Japanese producers have stopped taking new wholesale customers and cap how much each retail customer can buy. Expect sold-out tins and price changes between harvests. <a href="/guides/why-matcha-prices-jumped/">Read why prices jumped</a> and <a href="/guides/matcha-sold-out-what-to-do/">why your favorite is sold out</a>.</p>
   </section>
 
   <section class="section" id="whisk">
