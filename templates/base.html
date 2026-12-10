@@ -34,6 +34,7 @@
 {% for snippet in ([] if no_ads else site.body_start_snippets|default([])) %}{{ snippet|safe }}
 {% endfor %}
 <a class="skip" href="#main">Skip to content</a>
+<div class="topbar" role="note" id="topbar" data-msgs="{{ topbar_msgs|tojson|e }}"><span>{{ topbar_msgs[0] }}</span></div>
 <div class="wrap">
   <header class="mast">
     <a class="mark" href="/">Solo<span>Matcha</span></a>
