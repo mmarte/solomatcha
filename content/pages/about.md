@@ -3,7 +3,7 @@ title: About SoloMatcha
 description: What SoloMatcha is, how we research matcha, how the site is paid for, and how we handle mistakes.
 ---
 
-SoloMatcha is an independent site about pure matcha: the powdered, shade-grown green tea that is whisked into water. We do not sell tea. Our goal is to help you understand labels, compare prices fairly and prepare a good bowl.
+SoloMatcha is an independent site about pure matcha: the powdered, shade-grown green tea that is whisked into water. Our goal is to help you understand labels, compare prices fairly and prepare a good bowl.
 
 ## What you will find here
 

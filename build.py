@@ -411,7 +411,7 @@ def month_groups(items):
 
 
 def topbar_messages(site, guides, products):
-    msgs = ["Independent matcha intelligence. We do not sell tea."]
+    msgs = ["Independent matcha intelligence."]
     if products:
         stamp = max(p["updated"] for p in products)
         msgs.append(f"{len(products)} tins tracked. Prices checked {stamp:%B} {stamp.day}.")
